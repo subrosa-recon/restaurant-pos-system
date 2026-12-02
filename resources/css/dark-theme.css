@@ -1,0 +1,118 @@
+/* Screen only: thermal and QR printouts keep their paper palette. */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --color-workspace: #111111;
+        --color-workspace-surface: #1e1e1e;
+        --color-workspace-line: #414141;
+        --color-workspace-control: #818181;
+        --color-workspace-ink: #f2f2f2;
+        --color-workspace-muted: #bcbcbc;
+        --color-workspace-inverse: #424242;
+        --color-workspace-inverse-hover: #515151;
+        --color-service: #d9d9d9;
+        --color-service-hover: #f0f0f0;
+        --color-service-soft: #333333;
+        --color-service-action: #e1e1e1;
+        --color-service-action-hover: #f5f5f5;
+        --color-service-on-action: #181818;
+    }
+
+    /* Older Blade screens and server-rendered badges use these Tailwind ramps.
+       The lighter shades are surfaces; the stronger shades carry text and state. */
+    [data-theme="dark"] .touch-workspace {
+        --color-slate-50: #252525;
+        --color-slate-100: #303030;
+        --color-slate-200: var(--color-workspace-line);
+        --color-slate-300: var(--color-workspace-control);
+        --color-slate-400: #a6a6a6;
+        --color-slate-500: var(--color-workspace-muted);
+        --color-slate-600: #c7c7c7;
+        --color-slate-700: #d4d4d4;
+        --color-slate-800: #e0e0e0;
+        --color-slate-900: #e9e9e9;
+        --color-slate-950: var(--color-workspace-ink);
+
+        --color-emerald-50: #19332a;
+        --color-emerald-100: #204337;
+        --color-emerald-200: #426f5e;
+        --color-emerald-400: #77c5a6;
+        --color-emerald-500: #79c8a9;
+        --color-emerald-600: #89d5b6;
+        --color-emerald-700: #a0e2c6;
+        --color-emerald-800: #b3ecd4;
+        --color-emerald-900: #c7f2df;
+        --color-green-100: #223b28;
+        --color-green-600: #8ecf9b;
+        --color-green-800: #b3e5bd;
+        --color-teal-100: #183c38;
+        --color-teal-600: #73cbbc;
+        --color-teal-800: #a1e5d7;
+
+        --color-amber-50: #322919;
+        --color-amber-100: #40331c;
+        --color-amber-200: #79643d;
+        --color-amber-300: #9e7a43;
+        --color-amber-500: #e0b667;
+        --color-amber-600: #e4b974;
+        --color-amber-700: #ecc478;
+        --color-amber-800: #f3d094;
+        --color-amber-900: #f9dda9;
+        --color-orange-100: #422e22;
+        --color-orange-600: #eca076;
+        --color-orange-800: #f3bb9a;
+        --color-orange-900: #ffd0b0;
+
+        --color-rose-50: #38252a;
+        --color-rose-100: #482b34;
+        --color-rose-200: #82535e;
+        --color-rose-400: #d87990;
+        --color-rose-500: #f18ea4;
+        --color-rose-600: #f2a2b3;
+        --color-rose-700: #f5adbb;
+        --color-rose-800: #fac0cd;
+
+        --color-sky-100: #223645;
+        --color-sky-600: #88c6eb;
+        --color-sky-800: #b6dcf5;
+        --color-violet-100: #342d46;
+        --color-violet-800: #e1cffb;
+    }
+
+    [data-theme="dark"] .touch-workspace :is(input:focus, select:focus, textarea:focus, button:focus-visible) {
+        --color-emerald-100: var(--color-service-soft);
+        --color-emerald-500: var(--color-service);
+    }
+
+    @layer utilities {
+        :where([data-theme="dark"] .touch-workspace) .bg-white {
+            background-color: var(--color-workspace-surface);
+        }
+
+        [data-theme="dark"] .touch-workspace .bg-slate-950\/45 {
+            background-color: rgb(0 0 0 / 68%);
+        }
+
+        [data-theme="dark"] .touch-workspace :is(input, select, textarea).border-slate-200 {
+            border-color: var(--color-workspace-control);
+        }
+    }
+
+    @layer components {
+        [data-theme="dark"] .workspace-button--destructive {
+            background-color: #a5324a;
+        }
+
+        [data-theme="dark"] .workspace-button--destructive:hover {
+            background-color: #b83a54;
+        }
+    }
+
+    [data-theme="dark"] .scrollbar-thin {
+        scrollbar-color: #707070 transparent;
+    }
+
+    [data-theme="dark"] .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: #707070;
+    }
+}

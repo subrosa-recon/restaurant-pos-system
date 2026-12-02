@@ -1,0 +1,534 @@
+@import 'tailwindcss';
+@import './dark-theme.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/**/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Livewire/**/*.php';
+@source '../../app/Enums/**/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+        'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace;
+    --color-service: #0b625a;
+    --color-service-hover: #084c46;
+    --color-service-soft: #e5f2ef;
+    --color-service-action: #0b625a;
+    --color-service-action-hover: #084c46;
+    --color-service-on-action: #fff;
+    --color-workspace: #f5f7f6;
+    --color-workspace-surface: #fff;
+    --color-workspace-line: #dce4e2;
+    --color-workspace-control: #849490;
+    --color-workspace-ink: #172b2a;
+    --color-workspace-muted: #526562;
+    --color-workspace-inverse: oklch(.208 .042 265.755);
+    --color-workspace-inverse-hover: oklch(.279 .041 260.031);
+}
+
+@layer base {
+    :root[data-theme] {
+        color-scheme: light;
+        background-color: var(--color-workspace);
+    }
+
+    .touch-workspace {
+        accent-color: var(--color-service);
+        caret-color: var(--color-service);
+    }
+
+    .touch-workspace ::selection {
+        color: var(--color-service-hover);
+        background: var(--color-service-soft);
+    }
+
+    .touch-workspace :where(button:not(:disabled), select) {
+        cursor: pointer;
+    }
+
+    .touch-workspace :where(input, select, textarea)::placeholder {
+        color: var(--color-workspace-muted);
+        opacity: 1;
+    }
+
+    .touch-workspace :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-service);
+        outline-offset: 3px;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+@utility no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@utility pt-safe {
+    padding-top: env(safe-area-inset-top);
+}
+
+@utility px-safe {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+/* Keep the desktop density and typography, including the compact POS controls. */
+@media (width < 64rem) {
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+        /* Unlike hidden, clip does not create a scroll ancestor for sticky bars. */
+        overflow-x: clip;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, input, select, textarea, [role="button"] {
+        touch-action: manipulation;
+    }
+
+    .touch-workspace :is(button, select, input:not([type="hidden"], [type="checkbox"], [type="radio"]), [role="button"], label:has(> input:is([type="checkbox"], [type="radio"])), a[class*="rounded"], a[class*="underline"], .workspace-button, .workspace-filter) {
+        min-height: var(--touch-target-height, 2.75rem);
+    }
+
+    .touch-workspace :is(button, [role="button"]) {
+        min-width: 2.75rem;
+    }
+
+    .touch-workspace :is(.touch-large, .pos-pay-btn, .kds-ticket-item) {
+        --touch-target-height: 3rem;
+    }
+
+    .touch-workspace .pos-tile {
+        --touch-target-height: 6rem;
+    }
+
+    /* iPad Safari can zoom too: retain 16px for editable controls through tablet. */
+    .touch-workspace :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea) {
+        font-size: 1rem;
+    }
+
+    .touch-sheet {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0;
+        padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+        overflow-y: hidden;
+    }
+
+    .touch-sheet > :is(section, form, div) {
+        max-height: 92dvh;
+        min-width: 0;
+        margin-block: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .touch-sheet .touch-sheet-body {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .touch-sheet .touch-sheet-body,
+    .touch-sheet > :is(section, div) > header {
+        padding-inline: 1rem;
+    }
+
+    .touch-table {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .touch-table > table {
+        min-width: 40rem;
+    }
+
+    .touch-workspace input[type="date"] {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .touch-workspace .pos-cart-panel {
+        height: auto;
+        max-width: none;
+        border-left: 0;
+    }
+}
+
+@media (40rem <= width < 64rem) {
+    .touch-sheet {
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .touch-sheet > :is(section, form, div) {
+        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+    }
+}
+
+/* Thin, unobtrusive scrollbars for dense POS and KDS panes. */
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(100 116 139 / 0.5) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgb(100 116 139 / 0.5);
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+@layer components {
+    .workspace-title {
+        @apply text-2xl font-bold leading-tight tracking-tight text-workspace-ink sm:text-3xl;
+        overflow-wrap: anywhere;
+    }
+
+    .workspace-description {
+        @apply mt-2 max-w-[68ch] text-sm leading-relaxed text-workspace-muted;
+    }
+
+    .workspace-mark {
+        @apply grid size-9 shrink-0 place-items-center rounded-lg bg-service-action text-sm font-bold text-service-on-action;
+    }
+
+    .workspace-nav-link {
+        @apply relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-workspace-muted transition-colors hover:bg-workspace hover:text-workspace-ink max-lg:min-h-11;
+    }
+
+    .workspace-nav-link[aria-current] {
+        @apply bg-service-soft text-service-hover;
+    }
+
+    .workspace-nav-link[aria-current]::after {
+        content: '';
+        width: 0.375rem;
+        height: 0.375rem;
+        margin-inline-start: auto;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .workspace-button {
+        @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-center text-sm font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .workspace-button--primary {
+        @apply bg-service-action text-service-on-action hover:bg-service-action-hover;
+    }
+
+    .workspace-button--secondary {
+        @apply border-workspace-line bg-workspace-surface text-workspace-ink hover:border-service/40 hover:bg-workspace;
+    }
+
+    .workspace-button--quiet {
+        @apply text-workspace-muted hover:bg-workspace hover:text-workspace-ink;
+    }
+
+    .workspace-button--danger {
+        @apply border-rose-200 bg-workspace-surface text-rose-700 hover:bg-rose-50;
+    }
+
+    .workspace-button--destructive {
+        @apply bg-rose-700 text-white hover:bg-rose-800;
+    }
+
+    .workspace-field {
+        @apply min-h-11 min-w-0 rounded-lg border border-workspace-control bg-workspace-surface px-3 py-2 text-sm text-workspace-ink transition-colors focus:border-service;
+    }
+
+    .workspace-filter {
+        @apply inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-workspace-line bg-workspace-surface px-3 text-sm font-semibold text-workspace-muted transition-colors hover:border-service/40 hover:text-service-hover;
+    }
+
+    .workspace-filter[aria-pressed="true"],
+    .workspace-filter[aria-current="page"] {
+        @apply border-service/25 bg-service-soft text-service-hover;
+    }
+
+    .workspace-empty {
+        @apply rounded-xl border border-dashed border-workspace-line bg-workspace-surface px-5 py-12 text-center text-sm text-workspace-muted sm:py-16;
+    }
+
+    .workspace-table {
+        @apply min-w-0 overflow-hidden rounded-xl border border-workspace-line bg-workspace-surface;
+    }
+
+    .workspace-table :where(thead) {
+        @apply border-b border-workspace-line bg-workspace text-workspace-muted;
+    }
+
+    .workspace-table :where(tbody tr:not(:has(td[colspan])):hover) {
+        @apply bg-workspace/70;
+    }
+
+    .workspace-table :where(td, th) {
+        overflow-wrap: anywhere;
+    }
+
+    .workspace-table :where([tabindex="0"]):focus-visible {
+        outline-offset: -3px;
+    }
+
+    .workspace-surface {
+        @apply rounded-xl border border-workspace-line bg-workspace-surface;
+    }
+
+    .workspace-dialog {
+        @apply max-h-[min(90dvh,52rem)] min-w-0 overflow-y-auto overscroll-contain rounded-2xl border border-workspace-line bg-workspace-surface text-workspace-ink shadow-xl;
+    }
+
+    @media (width < 64rem) {
+        .touch-sheet > .workspace-dialog {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    @media (40rem <= width < 64rem) {
+        .touch-sheet > .workspace-dialog {
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+        }
+    }
+
+    /* ---------------------------------------------------------------------
+     | Touch-first POS controls
+     | Every interactive target is at least 48px so it can be hit reliably
+     | with a finger on a 10"–15" resistive or capacitive terminal.
+     | ------------------------------------------------------------------- */
+    .touch-target {
+        min-height: 3rem;
+        min-width: 3rem;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .pos-tile {
+        @apply flex min-h-28 min-w-0 touch-manipulation flex-col justify-between gap-2 rounded-xl border border-workspace-line bg-workspace-surface p-4 text-left text-workspace-ink transition-colors hover:border-service/50 hover:bg-service-soft/35 active:bg-service-soft;
+    }
+
+    .pos-tile-name {
+        @apply text-sm font-semibold leading-snug sm:text-base;
+        overflow-wrap: anywhere;
+    }
+
+    .pos-tile-price {
+        @apply text-sm font-bold tabular-nums text-service;
+    }
+
+    .pos-tile-badge {
+        @apply text-xs font-medium text-workspace-muted;
+    }
+
+    .pos-key {
+        @apply inline-flex touch-manipulation items-center justify-center gap-2 rounded-lg border border-workspace-line bg-workspace-surface px-3 py-2 text-sm font-semibold text-workspace-ink transition-colors select-none hover:bg-workspace active:bg-service-soft;
+    }
+
+    .pos-qty-btn {
+        @apply grid size-10 touch-manipulation place-items-center rounded-lg border border-workspace-line bg-workspace-surface text-base font-bold text-workspace-ink transition-colors select-none hover:bg-workspace active:bg-service-soft;
+    }
+
+    .pos-pay-btn {
+        @apply flex w-full touch-manipulation items-center justify-center gap-2 rounded-lg bg-service-action px-4 py-3 text-sm font-bold text-service-on-action transition-colors hover:bg-service-action-hover disabled:cursor-not-allowed disabled:opacity-55;
+    }
+
+    .pos-cart-panel {
+        @apply flex h-full min-h-0 w-full max-w-md flex-col border-l border-workspace-line bg-workspace-surface;
+    }
+
+    /* ---------------------------------------------------------------------
+     | Kitchen Display System cards
+     | Large ticket references and elapsed times on a bright prep display.
+     | ------------------------------------------------------------------- */
+    .kds-card {
+        @apply flex min-w-0 flex-col overflow-hidden rounded-xl border border-workspace-line bg-workspace-surface;
+    }
+
+    .kds-card--warning {
+        @apply border-amber-300;
+    }
+
+    .kds-card--critical {
+        @apply border-rose-400;
+    }
+
+    .kds-ticket-header {
+        @apply flex items-start justify-between gap-3 border-b border-workspace-line bg-workspace px-4 py-3;
+    }
+
+    .kds-ticket-number {
+        @apply text-xl font-bold tracking-tight text-workspace-ink tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    .kds-ticket-meta {
+        @apply mt-0.5 text-sm font-medium text-workspace-muted;
+    }
+
+    .kds-ticket-item {
+        @apply flex min-h-12 items-start gap-3 border-b border-workspace-line px-4 py-3 last:border-b-0 hover:bg-workspace;
+    }
+
+    .kds-ticket-qty {
+        @apply grid size-8 shrink-0 place-items-center rounded-md bg-workspace text-base font-bold text-workspace-ink tabular-nums;
+    }
+
+    .kds-age-badge {
+        @apply inline-flex shrink-0 items-center rounded-md px-2.5 py-1 text-base font-bold tabular-nums;
+    }
+
+    .kds-age--fresh {
+        @apply bg-emerald-50 text-emerald-800;
+    }
+
+    .kds-age--warning {
+        @apply bg-amber-100 text-amber-900;
+    }
+
+    .kds-age--critical {
+        @apply bg-rose-100 text-rose-800;
+    }
+
+    /* ---------------------------------------------------------------------
+     | Thermal receipt typography (80mm / 42 characters per line)
+     | ------------------------------------------------------------------- */
+    .thermal-receipt {
+        width: 80mm;
+        max-width: 80mm;
+        margin: 0 auto;
+        padding: 3mm;
+        background: #fff;
+        color: #000;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    .thermal-receipt__rule {
+        border-top: 1px dashed #000;
+        margin: 2mm 0;
+    }
+
+    .thermal-receipt__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 2mm;
+    }
+
+    .thermal-receipt__total {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .thermal-receipt__center {
+        text-align: center;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .safe-bottom {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* -------------------------------------------------------------------------
+ | Thermal printing
+ | Only #thermal-receipt-root survives the print dialog. Everything else
+ | (POS chrome, cart, navigation) is removed from the printed page.
+ | ---------------------------------------------------------------------- */
+@media print {
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    html:has(#thermal-receipt-root),
+    body:has(> #thermal-receipt-root) {
+        color-scheme: light;
+        width: 80mm !important;
+        min-width: 80mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        overflow: visible !important;
+    }
+
+    body:has(> #thermal-receipt-root) > *:not(#thermal-receipt-root) {
+        display: none !important;
+    }
+
+    #thermal-receipt-root {
+        display: block !important;
+        position: static !important;
+        width: 80mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000 !important;
+        background: #fff !important;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    #thermal-receipt-root .no-print {
+        display: none !important;
+    }
+
+    #thermal-receipt-root img {
+        max-width: 100% !important;
+        filter: grayscale(100%) contrast(1.2);
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Respect reduced-motion preferences for kiosk users. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

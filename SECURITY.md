@@ -1,0 +1,7 @@
+# Operating this project securely
+
+- **Keep demo accounts off real systems.** Staff seeding is limited to `local` and `testing`, and seeding no longer resets existing staff credentials. If the database was previously seeded, rotate or deactivate existing demo accounts and replace any reused manager PINs before granting access to the system. Provision a named owner account separately on a new production database.
+- **Serve real staff traffic over HTTPS.** `start-tailscale.bat` is an HTTP development launcher for trusted testing, bound to the machine’s Tailscale IPv4 address. Use an HTTPS deployment for staff, restrict access with the firewall and tailnet policy, use host-only secure cookies, and keep debug mode off. If Laravel configuration is cached, verify that the cached configuration also has debugging disabled.
+- **Use a restricted SQL Server identity.** Use a dedicated runtime account limited to the application database, not `sa`. Use a separate deployment identity for schema changes and validate the database server’s certificate outside local development.
+- **Protect exports, receipts, and database backups.** They can contain business or personal data. Use appropriate storage access controls and retention. Set `TAILSCALE_URL` to a canonical HTTPS origin when generating QR materials for deployment.
+- **Monitor `/health` by status.** It returns HTTP 200 with `{"status":"ok"}` or HTTP 503 with `{"status":"error"}`. Run `php artisan restaurant:verify-stage1` from an authorized operator console for detailed diagnostics.
